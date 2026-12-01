@@ -1,0 +1,7 @@
+evidence/
+reports/
+*.[eE][vV][tT][xX]
+events.json
+auth-service.csv
+.venv/
+__pycache__/
