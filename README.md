@@ -1,6 +1,6 @@
 Noel Tafa | Cybersecurity Portfolio
 
-I study Computer Science and Mathematics at the University of Evansville. I’m interested in digital forensics and threat hunting, especially how Windows and Linux logs can help reconstruct an incident.
+I study Computer Science and Mathematics at the University of Evansville. I’m interested in digital forensics and threat hunting, though everything has its own appeal. In the age of AI, versatility is our greatest asset.
 
 
 Log Goblin
