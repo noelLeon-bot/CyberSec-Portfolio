@@ -10,7 +10,7 @@ The evidence included the domain controller’s Security log, the workstation’
 
 When a user wants to access a service such as a database, their computer can ask the domain controller for a Kerberos service ticket. In a Kerberoasting attack, someone requests a ticket and uses part of it to try to recover the service account’s password offline. The request itself can look like everyday network activity.
 
-I used my Python tool, `hunter_case.py`, to extract Event ID `4769` from `SECURITY-DC.evtx` and sort the service ticket requests by time. I then searched the exported CSV for tickets that used RC4, an older encryption type that stood out in this log.
+I filtered SECURITY-DC.evtx for Event ID 4769, sorted the service ticket requests by time, and exported the results to CSV. I then searched the exported CSV for tickets that used RC4, an older encryption type that stood out in this log.
 
 ```bash
 grep -i 'TicketEncryptionType=0x00000017' timeline.csv
@@ -62,7 +62,7 @@ I switched to the workstation’s Prefetch folder. Windows uses Prefetch to help
 RUBEUS.EXE-5873E24B.pf
 ```
 
-I opened the file with my Python Prefetch reader, `read_pd.py`. It listed a path ending in `\USERS\ALONZO.SPIRE\DOWNLOADS\RUBEUS.EXE`. That put Rubeus in the same Downloads folder as PowerView.
+I parsed the Prefetch file to identify the original executable path. It listed a path ending in `\USERS\ALONZO.SPIRE\DOWNLOADS\RUBEUS.EXE`. That put Rubeus in the same Downloads folder as PowerView.
 
 **Answer —** `C:\Users\Alonzo.spire\Downloads\Rubeus.exe`
 
