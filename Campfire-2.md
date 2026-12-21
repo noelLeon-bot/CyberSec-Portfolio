@@ -10,7 +10,7 @@ The only evidence I had was `Security.evtx` from the domain controller, `DC01.fo
 
 Normally, a user’s computer has to prove that it knows the user’s secret before it receives a Kerberos authentication reply. This step is called preauthentication. If an account has it disabled, someone who knows the username can request a reply and try to recover the password offline. That is the idea behind AS-REP roasting.
 
-I used my Python tool, `hunter_case.py`, to export all 11 events with ID `4768`. These events record requests for a ticket-granting ticket, or TGT. I wanted the ones where the request succeeded without preauthentication.
+I filtered the Security event log for Event ID 4768 and exported all 11 matching events for further analysis. These events record requests for a ticket-granting ticket, or TGT. I wanted the ones where the request succeeded without preauthentication.
 
 I used `jq` to filter my JSON export. My parser stores `PreAuthType` as a string, so I used `"0"` in the filter.
 
