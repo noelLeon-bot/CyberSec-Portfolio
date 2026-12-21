@@ -11,3 +11,9 @@ overthewire-bandit.md
 Brutus-Sherlock.md
 ;
 logjammer-Sherlock.md
+;
+Campfire-1.md
+;
+Campfire-2.md
+;
+CrownJewel-1.md
